@@ -1,623 +1,1067 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nadaffa Sakho - Product Designer & Developer</title>
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nadaffa Sakho — Design, Visual Media &amp; Commercial Growth</title>
+    <meta
+      name="description"
+      content="Portfolio of Nadaffa Sakho Amalillah — Creative Director, Visual Media Producer &amp; Product Designer delivering measurable growth (+60% sales, -30% opex, 80K+ social interactions, 10 films directed)."
+    />
+
+    <!-- Zero-FOUC Theme Bootstrap -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("studio-theme");
+          var prefersLight =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: light)").matches;
+          var theme = saved || (prefersLight ? "light" : "dark");
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+
+    <!-- Editorial Serif + Sans + Mono (ui-ux-pro-max triple stack) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Poppins', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            purple: '#7B2CBF',
-                            dark: '#0a0a0a', 
-                            card: '#121212', 
-                            text: '#E0E0E0',
-                            muted: '#9CA3AF'
-                        }
-                    },
-                    boxShadow: {
-                        'glow': '0 0 20px rgba(123, 44, 191, 0.3)',
-                        'glow-hover': '0 0 30px rgba(123, 44, 191, 0.6)',
-                        'nav': '0 10px 30px -10px rgba(0,0,0,0.5)',
-                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
-                    }
-                }
-            }
-        }
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Playfair Display"', "Georgia", "serif"],
+              sans: ["Archivo", "system-ui", "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+          },
+        },
+      };
     </script>
-    <style>
-        body {
-            background-color: #0a0a0a;
-            color: #ffffff;
-            cursor: default;
-        }
 
-        #spotlight {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            background: radial-gradient(600px circle at var(--x) var(--y), rgba(123, 44, 191, 0.07), transparent 40%);
-        }
-        
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-        }
+    <!-- Studio Design System Stylesheet -->
+    <link rel="stylesheet" href="css/studio.css" />
 
-        .hero-blob {
-            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-            animation: blob-bounce 10s infinite ease-in-out alternate;
-        }
+    <!-- GSAP Core + ScrollTrigger + Flip -->
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"
+    ></script>
+    <script defer src="js/data.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
 
-        @keyframes blob-bounce {
-            0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
-            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
-        }
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
-        .float { animation: float 6s ease-in-out infinite; }
-        .float-delay-1 { animation: float 7s ease-in-out infinite 1s; }
-        .float-delay-2 { animation: float 5s ease-in-out infinite 2s; }
+    <!-- Context-aware Desktop Cursor -->
+    <div class="studio-cursor" id="studio-cursor" aria-hidden="true">
+      OPEN CASE
+    </div>
 
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-            100% { transform: translateY(0px); }
-        }
+    <!-- Polite Toast Region -->
+    <div
+      class="studio-toast"
+      id="studio-toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
 
-        .gradient-text {
-            background: linear-gradient(to right, #ffffff, #9d4edd);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* SCROLL ANIMATION CLASSES */
-        .reveal {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Marquee mask */
-        .marquee-mask {
-            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-        }
-
-        /* Scrollbar Hide */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        
-        .arsenal-card {
-             @apply bg-brand-card px-6 py-4 rounded-2xl border border-white/5 flex items-center gap-3 min-w-[160px] hover:border-brand-purple/50 transition duration-300 shadow-lg;
-        }
-
-        /* Video Hover Transition */
-        .video-container video {
-            transition: opacity 0.3s ease;
-        }
-    </style>
-</head>
-<body class="antialiased overflow-x-hidden relative selection:bg-brand-purple selection:text-white">
-    <div id="spotlight"></div>
-    <nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] md:w-auto z-50 glass-panel rounded-full px-6 py-3 transition-all duration-300">
-        <div class="flex items-center justify-between md:gap-12">
-            <a href="#" class="text-xl font-bold tracking-wide text-white">Sakho<span class="text-brand-purple">'s</span></a>
-            
-            <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
-                <a href="#home" class="hover:text-white transition hover:text-brand-purple">Home</a>
-                <a href="#services" class="hover:text-white transition hover:text-brand-purple">Services</a>
-                <!-- <a href="#arsenal" class="hover:text-white transition hover:text-brand-purple">Arsenal</a> -->
-                <a href="#portfolio" class="hover:text-white transition hover:text-brand-purple">Works</a>
-            </div>
-
-            <a href="#contact" class="hidden md:block bg-brand-purple hover:bg-purple-700 text-white px-5 py-2 rounded-full text-sm font-medium transition shadow-glow hover:shadow-glow-hover transform hover:-translate-y-0.5">
-                Let's Talk
-            </a>
-
-            <button class="md:hidden text-lg text-white" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
-        
-        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full mt-4 glass-panel rounded-2xl p-6 flex-col space-y-4 text-center md:hidden">
-            <a href="#home" class="text-gray-300 hover:text-white">Home</a>
-            <a href="#services" class="text-gray-300 hover:text-white">Services</a>
-            <!-- <a href="#arsenal" class="text-gray-300 hover:text-white">Arsenal</a> -->
-            <a href="#portfolio" class="text-gray-300 hover:text-white">Works</a>
-        </div>
-    </nav>
-
-    <!-- HERO SECTION -->
-    <section id="home" class="pt-40 pb-32 relative overflow-hidden min-h-screen flex flex-col justify-center">
-        <!-- Background Elements -->
-        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-purple/10 rounded-full blur-[120px] -z-10 pointer-events-none animate-pulse"></div>
-        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/5 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
-
-        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
-            
-            <!-- Left Content -->
-            <div class="space-y-8 reveal">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-brand-purple text-xs font-semibold tracking-wide uppercase">
-                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Fullstack Developer & Designer
-                </div>
-                
-                <h1 class="text-5xl md:text-7xl font-bold leading-tight tracking-tight">
-                    Hi, I am <br>
-                    <span class="text-white">Nadaffa Sakho</span>
-                </h1>
-                
-                <h2 class="text-3xl md:text-5xl font-bold text-gray-500">
-                    Designing <span class="gradient-text">The Future.</span>
-                </h2>
-
-                <p class="text-brand-muted text-lg max-w-lg leading-relaxed">
-                    I don't just design pretty interfaces; I build scalable fullstack systems. Bridging the gap between creative vision and engineering reality.
-                </p>
-
-                <div class="flex flex-wrap gap-4 pt-4">
-                    <a href="#portfolio" class="bg-brand-purple hover:bg-purple-700 text-white px-8 py-4 rounded-full font-semibold shadow-glow hover:shadow-glow-hover transition transform hover:-translate-y-1">
-                        View Work
-                    </a>
-                    <a href="https://zrpqfsxhhrepaxjcbful.supabase.co/storage/v1/object/public/portofolio/files/Portfolio%20of%20Nadaffa%20Sakho.pdf" class="bg-transparent border border-white/20 hover:bg-white/5 text-white px-8 py-4 rounded-full font-semibold transition flex items-center gap-2 group">
-                        Download CV <i class="fas fa-arrow-down text-sm group-hover:translate-y-1 transition"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Right Content (Image) -->
-            <div class="relative flex justify-center md:justify-end reveal">
-                <div class="relative w-[320px] h-[420px] md:w-[400px] md:h-[500px]">
-                    <img src="https://zrpqfsxhhrepaxjcbful.supabase.co/storage/v1/object/public/portofolio/images/full/myphoto.webp" 
-                         alt="Nadaffa Sakho" 
-                         class="hero-blob w-full h-full object-cover bg-gray-800 shadow-2xl relative z-10 filter brightness-90 contrast-110 grayscale-[30%] hover:grayscale-0 transition duration-700">
-                    
-                    <!-- Floating Icons -->
-                    <div class="absolute -top-6 -left-6 w-16 h-16 bg-[#1e1e1e]/80 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-xl z-20 float border border-white/10">
-                        <i class="devicon-figma-plain text-3xl text-purple-400"></i>
-                    </div>
-                    <div class="absolute bottom-10 -left-4 w-12 h-12 bg-[#1e1e1e]/80 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-xl z-20 float-delay-2 border border-white/10">
-                        <i class="devicon-react-original text-3xl text-blue-400"></i>
-                    </div>
-                </div>
-            </div>
+    <!-- ==================== STICKY EDITORIAL MASTHEAD ==================== -->
+    <header class="studio-header fixed top-0 left-0 right-0 z-50">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4"
+      >
+        <!-- Brand & Live Studio Clock -->
+        <div class="flex items-center gap-4 min-w-0">
+          <a
+            href="#top"
+            class="font-sans-ed font-bold text-sm sm:text-base tracking-[0.14em] uppercase text-studio whitespace-nowrap"
+          >
+            Nadaffa<span class="text-accent-ed">.</span>Sakho
+          </a>
+          <div
+            class="hidden lg:flex items-center gap-2 pl-4 border-l border-studio font-mono-ed text-[11px] uppercase tracking-[0.08em] text-muted-ed"
+          >
+            <span
+              class="w-2 h-2 rounded-full inline-block"
+              style="background-color: var(--status-ok)"
+              aria-hidden="true"
+            ></span>
+            <span>Open for Clients</span>
+            <span aria-hidden="true">·</span>
+            <span id="studio-clock">WIB --:--</span>
+          </div>
         </div>
 
-        <!-- IOS GLASS LOGO STRIP (UPDATED: REAL TECH STACK) -->
-        <div class="container mx-auto px-6 mt-16 relative z-10 reveal">
-             <p class="text-center text-[10px] text-gray-500 uppercase tracking-widest mb-4">Building Enterprise Systems With</p>
-             <div class="glass-panel rounded-3xl p-8 flex flex-wrap justify-between items-center gap-8 md:gap-12 opacity-90">
-                <!-- Using Devicon Fonts for Professional Tech Stack -->
-                <div class="flex items-center gap-3 opacity-60 hover:opacity-100 transition duration-300">
-                    <i class="devicon-nextjs-plain text-3xl text-white"></i> <span class="font-bold text-lg hidden md:block">Next.js</span>
-                </div>
-                <div class="flex items-center gap-3 opacity-60 hover:opacity-100 transition duration-300">
-                    <i class="devicon-typescript-plain text-3xl text-blue-400"></i> <span class="font-bold text-lg hidden md:block">TypeScript</span>
-                </div>
-                <div class="flex items-center gap-3 opacity-60 hover:opacity-100 transition duration-300">
-                    <i class="devicon-amazonwebservices-plain-wordmark text-3xl text-orange-400"></i> <span class="font-bold text-lg hidden md:block">AWS</span>
-                </div>
-                <div class="flex items-center gap-3 opacity-60 hover:opacity-100 transition duration-300">
-                    <i class="devicon-supabase-plain text-3xl text-emerald-400"></i> <span class="font-bold text-lg hidden md:block">Supabase</span>
-                </div>
-                <div class="flex items-center gap-3 opacity-60 hover:opacity-100 transition duration-300">
-                    <i class="devicon-tailwindcss-original text-3xl text-cyan-400"></i> <span class="font-bold text-lg hidden md:block">Tailwind</span>
-                </div>
-             </div>
-        </div>
+        <!-- Primary Navigation -->
+        <nav
+          aria-label="Primary navigation"
+          class="hidden md:flex items-center gap-7 font-mono-ed text-xs uppercase tracking-[0.1em] text-muted-ed"
+        >
+          <a href="#works" class="hover:text-studio transition-colors py-2"
+            >Works</a
+          >
+          <a
+            href="#capabilities"
+            class="hover:text-studio transition-colors py-2"
+            >Capabilities</a
+          >
+          <a href="#experience" class="hover:text-studio transition-colors py-2"
+            >Experience</a
+          >
+          <a href="#contact" class="hover:text-studio transition-colors py-2"
+            >Contact</a
+          >
+        </nav>
 
-        <!-- Bottom Wave -->
-        <div class="absolute bottom-0 w-full h-24 overflow-hidden z-20 pointer-events-none">
-            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-full text-[#0a0a0a] fill-current opacity-90 filter blur-[2px]">
-                <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z"></path>
+        <!-- Actions: Theme Toggle + Preview CV + Start a Brief -->
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="btn-icon"
+            aria-label="Switch between Dark Studio and Light Paper themes"
+            aria-pressed="false"
+            title="Toggle Dark / Light Studio Theme"
+          >
+            <!-- Sun Icon (shown in Dark Mode) -->
+            <svg
+              id="icon-sun"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
             </svg>
+            <!-- Moon Icon (shown in Light Mode) -->
+            <svg
+              id="icon-moon"
+              class="hidden"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="btn-secondary hidden sm:inline-flex js-open-cv"
+          >
+            Preview CV
+          </button>
+
+          <button
+            type="button"
+            class="btn-primary hidden md:inline-flex js-open-brief"
+          >
+            Start a Brief
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="btn-icon md:hidden"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-panel"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
         </div>
-    </section>
+      </div>
 
-    <!-- SERVICES SECTION -->
-    <section id="services" class="py-32 relative">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16 reveal">
-                <h2 class="text-3xl md:text-5xl font-bold mb-4">My <span class="text-brand-purple">Expertise</span></h2>
-                <p class="text-gray-400 max-w-2xl mx-auto">Bridging the gap between aesthetic beauty and technical engineering.</p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Service 1 -->
-                <div class="group bg-brand-card p-8 rounded-3xl border border-white/5 hover:border-brand-purple/50 transition-all duration-500 hover:-translate-y-2 relative overflow-hidden reveal">
-                    <div class="absolute inset-0 bg-gradient-to-b from-brand-purple/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    <div class="w-14 h-14 bg-brand-purple/10 rounded-2xl flex items-center justify-center text-brand-purple text-2xl mb-6 group-hover:scale-110 transition">
-                        <i class="fas fa-layer-group"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-3 relative z-10">UI/UX Design</h3>
-                    <p class="text-brand-muted text-sm leading-relaxed relative z-10">
-                        Designing complex interfaces that feel simple. Focus on retention, accessibility, and delight.
-                    </p>
-                </div>
-
-                <!-- Service 2 -->
-                <div class="group bg-brand-card p-8 rounded-3xl border border-white/5 hover:border-brand-purple/50 transition-all duration-500 hover:-translate-y-2 relative overflow-hidden reveal" style="transition-delay: 100ms;">
-                    <div class="absolute inset-0 bg-gradient-to-b from-brand-purple/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    <div class="w-14 h-14 bg-brand-purple/10 rounded-2xl flex items-center justify-center text-brand-purple text-2xl mb-6 group-hover:scale-110 transition">
-                        <i class="fas fa-pencil-ruler"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-3 relative z-10">Photos & Videography</h3>
-                    <p class="text-brand-muted text-sm leading-relaxed relative z-10">
-                        Visual storytelling backed by structure. From concept to final render, I design content with clear narrative flow, platform optimization, and audience engagement in mind
-                    </p>
-                </div>
-
-                <!-- Service 3 -->
-                <div class="group bg-brand-card p-8 rounded-3xl border border-white/5 hover:border-brand-purple/50 transition-all duration-500 hover:-translate-y-2 relative overflow-hidden reveal" style="transition-delay: 200ms;">
-                    <div class="absolute inset-0 bg-gradient-to-b from-brand-purple/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    <div class="w-14 h-14 bg-brand-purple/10 rounded-2xl flex items-center justify-center text-brand-purple text-2xl mb-6 group-hover:scale-110 transition">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-3 relative z-10">Fullstack Dev</h3>
-                    <p class="text-brand-muted text-sm leading-relaxed relative z-10">
-                        Scalable systems using React, Node.js, and Cloud Infrastructure. Built for performance.
-                    </p>
-                </div>
-            </div>
+      <!-- Mobile Navigation Drawer -->
+      <div
+        id="mobile-nav-panel"
+        class="hidden md:hidden border-t border-studio bg-studio px-4 py-5"
+      >
+        <div class="flex flex-col gap-2 font-mono-ed text-xs uppercase tracking-[0.1em]">
+          <a
+            href="#works"
+            class="py-3 border-b border-studio text-studio js-mobile-link"
+            >01 / Selected Works</a
+          >
+          <a
+            href="#capabilities"
+            class="py-3 border-b border-studio text-studio js-mobile-link"
+            >02 / Capabilities</a
+          >
+          <a
+            href="#experience"
+            class="py-3 border-b border-studio text-studio js-mobile-link"
+            >03 / Experience &amp; Honors</a
+          >
+          <a
+            href="#contact"
+            class="py-3 border-b border-studio text-studio js-mobile-link"
+            >04 / Contact</a
+          >
+          <div class="grid grid-cols-2 gap-2 pt-3">
+            <button type="button" class="btn-secondary w-full js-open-cv">
+              Preview CV
+            </button>
+            <button type="button" class="btn-primary w-full js-open-brief">
+              Start a Brief
+            </button>
+          </div>
         </div>
-    </section>
+      </div>
+    </header>
 
-    <!-- ARSENAL SECTION -->
-    <section id="arsenal" class="py-20 bg-[#080808] border-y border-white/5 relative reveal">
-        <!-- Top Wave -->
-        <div class="absolute -top-10 left-0 w-full h-10 overflow-hidden transform rotate-180 opacity-50 blur-[1px]">
-             <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-full text-[#080808] fill-current"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path></svg>
-        </div>
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="main-content">
+      <!-- ===== HERO: EDITORIAL MONOGRAPH ===== -->
+      <section
+        id="top"
+        class="pt-[116px] sm:pt-[132px] pb-16 sm:pb-24 border-b border-studio"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end"
+          >
+            <!-- Left Editorial Statement -->
+            <div class="lg:col-span-7 space-y-7 hero-reveal">
+              <div
+                class="inline-flex flex-wrap items-center gap-3 font-mono-ed text-[11px] uppercase tracking-[0.16em] text-accent-ed"
+              >
+                <span>Creative Direction</span>
+                <span aria-hidden="true">/</span>
+                <span>Visual Media</span>
+                <span aria-hidden="true">/</span>
+                <span>Commerce Design</span>
+              </div>
 
-        <div class="container mx-auto px-6 mb-12 text-center">
-            <h3 class="text-sm font-bold text-gray-500 tracking-[0.3em] uppercase">My Expertise</h3>
-        </div>
-        
-        <div class="relative w-full overflow-hidden marquee-mask">
-            <!-- Row 1: Design -->
-            <div id="tech-row-1" class="flex gap-6 mb-6 w-max transition-transform duration-100 ease-out will-change-transform">
-                <div class="flex gap-6 items-center">
-                    <div class="arsenal-card"><i class="devicon-figma-plain text-purple-400 text-3xl"></i> <span class="font-semibold">Figma</span></div>
-                    <div class="arsenal-card"><i class="devicon-canva-original text-cyan-400 text-3xl"></i> <span class="font-semibold">Canva</span></div>
-                    <div class="arsenal-card"><i class="devicon-premierepro-plain text-purple-600 text-3xl"></i> <span class="font-semibold">Premiere</span></div>
-                    <div class="arsenal-card"><i class="fas fa-video text-white text-3xl"></i> <span class="font-semibold">CapCut</span></div>
-                    <div class="arsenal-card"><i class="fas fa-pen-nib text-green-500 text-3xl"></i> <span class="font-semibold">CorelDraw</span></div>
-                </div>
-                 <!-- Duplicate -->
-                 <div class="flex gap-6 items-center">
-                    <div class="arsenal-card"><i class="devicon-figma-plain text-purple-400 text-3xl"></i> <span class="font-semibold">Figma</span></div>
-                    <div class="arsenal-card"><i class="devicon-canva-original text-cyan-400 text-3xl"></i> <span class="font-semibold">Canva</span></div>
-                    <div class="arsenal-card"><i class="devicon-premierepro-plain text-purple-600 text-3xl"></i> <span class="font-semibold">Premiere</span></div>
-                    <div class="arsenal-card"><i class="fas fa-video text-white text-3xl"></i> <span class="font-semibold">CapCut</span></div>
-                    <div class="arsenal-card"><i class="fas fa-pen-nib text-green-500 text-3xl"></i> <span class="font-semibold">CorelDraw</span></div>
-                </div>
-                 <!-- Triplicate -->
-                 <div class="flex gap-6 items-center">
-                    <div class="arsenal-card"><i class="devicon-figma-plain text-purple-400 text-3xl"></i> <span class="font-semibold">Figma</span></div>
-                    <div class="arsenal-card"><i class="devicon-canva-original text-cyan-400 text-3xl"></i> <span class="font-semibold">Canva</span></div>
-                    <div class="arsenal-card"><i class="devicon-premierepro-plain text-purple-600 text-3xl"></i> <span class="font-semibold">Premiere</span></div>
-                    <div class="arsenal-card"><i class="fas fa-video text-white text-3xl"></i> <span class="font-semibold">CapCut</span></div>
-                    <div class="arsenal-card"><i class="fas fa-pen-nib text-green-500 text-3xl"></i> <span class="font-semibold">CorelDraw</span></div>
-                </div>
-            </div>
+              <h1 class="hero-display heading-balance">
+                Design &amp; Media
+                <span class="serif-italic block sm:inline">that drives</span>
+                measurable growth.
+              </h1>
 
-            <!-- Row 2: Code -->
-            <div id="tech-row-2" class="flex gap-6 w-max transition-transform duration-100 ease-out will-change-transform">
-                 <div class="flex gap-6 items-center">
-                    <div class="arsenal-card"><i class="devicon-html5-plain text-orange-500 text-3xl"></i> <span class="font-semibold">HTML5</span></div>
-                    <div class="arsenal-card"><i class="devicon-tailwindcss-original text-cyan-400 text-3xl"></i> <span class="font-semibold">Tailwind</span></div>
-                    <div class="arsenal-card"><i class="devicon-javascript-plain text-yellow-400 text-3xl"></i> <span class="font-semibold">JS</span></div>
-                    <div class="arsenal-card"><i class="devicon-nextjs-plain text-white text-3xl"></i> <span class="font-semibold">Next.js</span></div>
-                    <div class="arsenal-card"><i class="devicon-react-original text-blue-400 text-3xl"></i> <span class="font-semibold">React</span></div>
-                    <div class="arsenal-card"><i class="devicon-git-plain text-red-500 text-3xl"></i> <span class="font-semibold">Git</span></div>
-                    <div class="arsenal-card"><i class="devicon-bootstrap-plain text-purple-500 text-3xl"></i> <span class="font-semibold">Bootstrap</span></div>
-                    <div class="arsenal-card"><i class="devicon-mongodb-plain text-green-500 text-3xl"></i> <span class="font-semibold">MongoDB</span></div>
-                    <div class="arsenal-card"><i class="devicon-firebase-plain text-yellow-500 text-3xl"></i> <span class="font-semibold">Firebase</span></div>
-                    <div class="arsenal-card"><i class="devicon-r-plain text-blue-600 text-3xl"></i> <span class="font-semibold">R</span></div>
-                </div>
-                <!-- Duplicate -->
-                <div class="flex gap-6 items-center">
-                    <div class="arsenal-card"><i class="devicon-html5-plain text-orange-500 text-3xl"></i> <span class="font-semibold">HTML5</span></div>
-                    <div class="arsenal-card"><i class="devicon-tailwindcss-original text-cyan-400 text-3xl"></i> <span class="font-semibold">Tailwind</span></div>
-                    <div class="arsenal-card"><i class="devicon-javascript-plain text-yellow-400 text-3xl"></i> <span class="font-semibold">JS</span></div>
-                    <div class="arsenal-card"><i class="devicon-nextjs-plain text-white text-3xl"></i> <span class="font-semibold">Next.js</span></div>
-                    <div class="arsenal-card"><i class="devicon-react-original text-blue-400 text-3xl"></i> <span class="font-semibold">React</span></div>
-                    <div class="arsenal-card"><i class="devicon-git-plain text-red-500 text-3xl"></i> <span class="font-semibold">Git</span></div>
-                    <div class="arsenal-card"><i class="devicon-bootstrap-plain text-purple-500 text-3xl"></i> <span class="font-semibold">Bootstrap</span></div>
-                    <div class="arsenal-card"><i class="devicon-mongodb-plain text-green-500 text-3xl"></i> <span class="font-semibold">MongoDB</span></div>
-                    <div class="arsenal-card"><i class="devicon-firebase-plain text-yellow-500 text-3xl"></i> <span class="font-semibold">Firebase</span></div>
-                    <div class="arsenal-card"><i class="devicon-r-plain text-blue-600 text-3xl"></i> <span class="font-semibold">R</span></div>
-                </div>
-            </div>
-        </div>
-    </section>
+              <p
+                class="text-muted-ed text-base sm:text-lg max-w-[58ch] leading-relaxed"
+              >
+                I'm <strong class="text-studio font-semibold">Nadaffa Sakho Amalillah</strong> —
+                a Yogyakarta &amp; Jakarta creative director, video producer, and
+                product designer helping brands, agencies, and organizations turn
+                visual storytelling into commercial results.
+              </p>
 
-    <!-- PORTFOLIO SECTION (SUPABASE ASSETS) -->
-    <section id="portfolio" class="py-24 bg-[#0a0a0c] relative">
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4 reveal">
-                <div>
-                    <h2 class="text-3xl md:text-5xl font-bold mb-2">Selected <span class="text-gray-600">Works</span></h2>
-                    <p class="text-gray-400">Design, development, and content.</p>
-                </div>
-
-                <!-- FILTER BUTTONS -->
-                <div class="flex overflow-x-auto no-scrollbar gap-2 pb-2 md:pb-0">
-                    <button class="filter-btn active bg-brand-purple text-white px-5 py-2 rounded-full text-sm font-medium transition hover:bg-brand-purple/80 whitespace-nowrap" data-filter="all">All</button>
-                    <button class="filter-btn bg-white/5 text-gray-400 border border-white/10 px-5 py-2 rounded-full text-sm font-medium transition hover:bg-white/10 hover:text-white whitespace-nowrap" data-filter="dev">Development</button>
-                    <button class="filter-btn bg-white/5 text-gray-400 border border-white/10 px-5 py-2 rounded-full text-sm font-medium transition hover:bg-white/10 hover:text-white whitespace-nowrap" data-filter="uiux">UI/UX</button>
-                    <button class="filter-btn bg-white/5 text-gray-400 border border-white/10 px-5 py-2 rounded-full text-sm font-medium transition hover:bg-white/10 hover:text-white whitespace-nowrap" data-filter="social">Social & Video</button>
-                </div>
-            </div>
-
-            <!-- Works Grid -->
-            <div class="columns-1 md:columns-2 gap-8 space-y-8">
-
-                <!-- Website (Development) -->
-                <a class="portfolio-item group break-inside-avoid relative rounded-[30px] overflow-hidden border border-white/5 reveal block"
-                   data-category="dev"
-                   href="https://zrpqfsxhhrepaxjcbful.supabase.co/storage/v1/object/public/portofolio/images/full/webs/website.webp"
-                   target="_blank" rel="noopener">
-                    <img src="https://zrpqfsxhhrepaxjcbful.supabase.co/storage/v1/object/public/portofolio/images/full/webs/website.webp"
-                         loading="lazy"
-                         alt="Website design / development"
-                         class="w-full h-auto object-cover transition duration-700 group-hover:scale-110 filter brightness-90 group-hover:brightness-100">
-                    <div class="absolute top-4 left-4 flex gap-2">
-                         <span class="bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold border border-white/10 flex items-center gap-1">
-                            <i class="fas fa-code"></i> Web
-                         </span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
-                        <h3 class="text-2xl font-bold text-white translate-y-4 group-hover:translate-y-0 transition duration-500">Website Project</h3>
-                        <p class="text-brand-purple text-sm translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100">Development / UI</p>
-                    </div>
+              <!-- Primary Actions -->
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a href="#works" class="btn-primary">
+                  <span>Explore Selected Works</span>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 5v14"></path>
+                    <path d="m19 12-7 7-7-7"></path>
+                  </svg>
                 </a>
 
-                <!-- Instagram Feed (Social) -->
-                <a class="portfolio-item group break-inside-avoid relative rounded-[30px] overflow-hidden border border-white/5 reveal block"
-                   data-category="social"
-                   href="https://zrpqfsxhhrepaxjcbful.supabase.co/storage/v1/object/public/portofolio/images/full/feeds/igfeed.webp"
-                   target="_blank" rel="noopener">
-                    <img src="https://zrpqfsxhhrepaxjcbful.supabase.co/storage/v1/object/public/portofolio/images/full/feeds/igfeed.webp"
-                         loading="lazy"
-                         alt="Instagram feed design"
-                         class="w-full h-auto object-cover transition duration-700 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
-                        <h3 class="text-2xl font-bold text-white translate-y-4 group-hover:translate-y-0 transition duration-500">Instagram Feed</h3>
-                        <p class="text-brand-purple text-sm translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100">Social Content</p>
-                    </div>
-                </a>
+                <button type="button" class="btn-secondary js-open-cv">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                  </svg>
+                  <span>Preview &amp; Download CV</span>
+                </button>
 
-                <!-- Poster 1 (Social) -->
-                <a class="portfolio-item group break-inside-avoid relative rounded-[30px] overflow-hidden border border-white/5 reveal block"
-                   data-category="social"
-                   href="https://zrpqfsxhhrepaxjcbful.supabase.co/storage/v1/object/public/portofolio/images/full/posters/poster.webp"
-                   target="_blank" rel="noopener">
-                    <img src="https://zrpqfsxhhrepaxjcbful.supabase.co/storage/v1/object/public/portofolio/images/full/posters/poster.webp"
-                         loading="lazy"
-                         alt="Poster design"
-                         class="w-full h-auto object-cover transition duration-700 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
-                        <h3 class="text-2xl font-bold text-white translate-y-4 group-hover:translate-y-0 transition duration-500">Poster</h3>
-                        <p class="text-brand-purple text-sm translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100">Visual Design</p>
-                    </div>
-                </a>
-
-                <!-- Poster 2 / Banner (Social) -->
-                <a class="portfolio-item group break-inside-avoid relative rounded-[30px] overflow-hidden border border-white/5 reveal block"
-                   data-category="social"
-                   href="https://zrpqfsxhhrepaxjcbful.supabase.co/storage/v1/object/public/portofolio/images/full/posters/banner2.webp"
-                   target="_blank" rel="noopener">
-                    <img src="https://zrpqfsxhhrepaxjcbful.supabase.co/storage/v1/object/public/portofolio/images/full/posters/banner2.webp"
-                         loading="lazy"
-                         alt="Banner design"
-                         class="w-full h-auto object-cover transition duration-700 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
-                        <h3 class="text-2xl font-bold text-white translate-y-4 group-hover:translate-y-0 transition duration-500">Banner</h3>
-                        <p class="text-brand-purple text-sm translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100">Campaign Asset</p>
-                    </div>
-                </a>
-
-                <!-- Logo (UI/UX) -->
-                <a class="portfolio-item group break-inside-avoid relative rounded-[30px] overflow-hidden border border-white/5 reveal block"
-                   data-category="uiux"
-                   href="https://zrpqfsxhhrepaxjcbful.supabase.co/storage/v1/object/public/portofolio/images/full/logos/Mo2MA%20logo.png"
-                   target="_blank" rel="noopener">
-                    <div class="bg-black/40 w-full p-10 flex items-center justify-center">
-                        <img src="https://zrpqfsxhhrepaxjcbful.supabase.co/storage/v1/object/public/portofolio/images/full/logos/Mo2MA%20logo.png"
-                             loading="lazy"
-                             alt="Mo2MA Logo"
-                             class="max-h-[260px] w-auto object-contain opacity-95 group-hover:opacity-100 transition">
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
-                        <h3 class="text-2xl font-bold text-white translate-y-4 group-hover:translate-y-0 transition duration-500">Mo2MA Logo</h3>
-                        <p class="text-brand-purple text-sm translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100">Brand Identity</p>
-                    </div>
-                </a>
-
-                <!-- Instagram Reel (Social/Video) -->
-                <a class="portfolio-item group break-inside-avoid relative rounded-[30px] overflow-hidden border border-white/5 reveal block"
-                   data-category="social"
-                   href="https://www.instagram.com/reel/DN51Pu5iYcF/?igsh=MWF1NHJwZzA0MGgyaQ=="
-                   target="_blank" rel="noopener">
-                    <div class="relative w-full aspect-[9/16] bg-black flex items-center justify-center">
-                        <div class="absolute inset-0 bg-gradient-to-br from-brand-purple/20 via-transparent to-black/70"></div>
-                        <div class="relative z-10 text-center px-10">
-                            <div class="inline-flex items-center gap-2 bg-black/50 backdrop-blur-md px-4 py-2 rounded-full text-sm font-bold border border-white/10">
-                                <i class="fab fa-instagram"></i> Watch Reel
-                            </div>
-                            <p class="mt-4 text-gray-300 text-sm">Opens Instagram</p>
-                        </div>
-                    </div>
-                    <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black to-transparent">
-                        <h3 class="text-xl font-bold">Instagram Reel</h3>
-                        <p class="text-gray-400 text-xs">Video Editing</p>
-                    </div>
-                </a>
-
-                <!-- Slides (placeholder) -->
-                <div class="portfolio-item group break-inside-avoid relative rounded-[30px] overflow-hidden border border-white/5 reveal"
-                     data-category="uiux">
-                    <div class="bg-brand-card p-10">
-                        <h3 class="text-2xl font-bold mb-2">Slides</h3>
-                        <p class="text-brand-muted text-sm">Add your slide preview images or a PDF link when ready.</p>
-                        <p class="text-gray-500 text-xs mt-4">Tip: export slides to JPG/WebP and upload to Supabase, then replace this block.</p>
-                    </div>
-                </div>
-
+                <button type="button" class="btn-secondary js-open-brief">
+                  <span>Start a Brief</span>
+                </button>
+              </div>
             </div>
-        </div>
-    </section>
 
-
-    <!-- TESTIMONIALS -->
-    <!-- <section class="py-32 relative overflow-hidden reveal">     
-        <div class="absolute top-0 w-full h-24 overflow-hidden z-20 pointer-events-none opacity-50 blur-[2px]">
-            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-full text-[#0a0a0c] fill-current"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="shape-fill"></path></svg>
-        </div>
-
-        <div class="absolute left-0 top-1/2 w-64 h-64 bg-brand-purple/10 blur-[100px] -translate-y-1/2"></div>
-        <div class="container mx-auto px-6 text-center relative z-10">
-            <i class="fas fa-quote-left text-4xl text-brand-purple/50 mb-6"></i>
-            <h3 class="text-2xl md:text-4xl font-semibold leading-relaxed max-w-4xl mx-auto mb-8">
-                "Nadaffa delivered a clean, practical design system and improved the overall user experience."
-            </h3>
-            <div class="flex items-center justify-center gap-4">
-                <img src="https://i.pravatar.cc/100?img=33" alt="Client" class="w-12 h-12 rounded-full border-2 border-brand-purple">
-                <div class="text-left">
-                    <p class="font-bold text-white">James Carter</p>
-                    <p class="text-sm text-gray-500">CEO, FinTech Global</p>
+            <!-- Right Editorial Portrait Frame -->
+            <div class="lg:col-span-5 hero-reveal">
+              <figure class="portrait-frame max-w-[440px] lg:ml-auto">
+                <div
+                  class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-studio font-mono-ed text-[10.5px] uppercase tracking-[0.12em] text-muted-ed"
+                >
+                  <span>PORTRAIT // STUDIO MONOGRAPH</span>
+                  <span class="text-accent-ed">2026 ED.</span>
                 </div>
+                <div class="portrait-crop">
+                  <img
+                    src="https://zrpqfsxhhrepaxjcbful.supabase.co/storage/v1/object/public/portofolio/images/full/myphoto.webp"
+                    alt="Portrait of Nadaffa Sakho Amalillah, Creative Director and Visual Media Producer"
+                    width="480"
+                    height="600"
+                    fetchpriority="high"
+                  />
+                </div>
+                <figcaption
+                  class="pt-3 flex items-center justify-between gap-2 font-mono-ed text-[10.5px] uppercase tracking-[0.08em] text-muted-ed"
+                >
+                  <span>UGM FEB · Economics &amp; Media</span>
+                  <span>Yogyakarta / Jakarta</span>
+                </figcaption>
+              </figure>
             </div>
+          </div>
+
+          <!-- Quantified Proof Ledger -->
+          <div
+            class="mt-14 sm:mt-20 pt-8 border-t border-studio grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
+            id="proof-ledger"
+            aria-label="Key commercial and production outcomes"
+          ></div>
         </div>
-    </section> -->
+      </section>
 
-    <!-- FOOTER -->
-    <section id="contact" class="py-32 relative bg-[#0a0a0a] reveal">
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-purple/5 rounded-full blur-[120px] pointer-events-none"></div>
+      <!-- ===== SELECTED WORKS & CASE STUDIES ===== -->
+      <section id="works" class="py-20 sm:py-28 border-b border-studio">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12"
+          >
+            <div>
+              <p
+                class="font-mono-ed text-[11px] uppercase tracking-[0.16em] text-accent-ed mb-3"
+              >
+                01 / Selected Works &amp; Case Studies
+              </p>
+              <h2 class="section-title heading-balance">
+                Output that
+                <span class="serif-italic">ships &amp; converts.</span>
+              </h2>
+            </div>
 
-        <div class="container mx-auto px-6 text-center relative z-10">
-            <h2 class="text-5xl md:text-8xl font-bold tracking-tight mb-8">
-                Have an idea? <br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple to-purple-400">Let's build it.</span>
-            </h2>
-            <p class="text-gray-400 text-lg mb-12 max-w-xl mx-auto">
-                Ready to create something iconic?
+            <div class="space-y-2 lg:text-right">
+              <div
+                class="flex flex-wrap gap-2"
+                role="group"
+                aria-label="Filter works by discipline"
+                id="work-filters"
+              >
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-filter="all"
+                  aria-pressed="true"
+                >
+                  All Works (11)
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-filter="video"
+                  aria-pressed="false"
+                >
+                  Videography &amp; Direction (5)
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-filter="design"
+                  aria-pressed="false"
+                >
+                  Brand &amp; Social Design (4)
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-filter="web"
+                  aria-pressed="false"
+                >
+                  Web &amp; UI/UX (2)
+                </button>
+              </div>
+              <p
+                id="works-count-status"
+                class="font-mono-ed text-[11px] uppercase tracking-[0.08em] text-muted-ed"
+                aria-live="polite"
+              >
+                Showing 11 of 11 case studies · Select any card to inspect
+              </p>
+            </div>
+          </div>
+
+          <!-- Asymmetric Editorial Grid -->
+          <div
+            id="works-grid"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          ></div>
+        </div>
+      </section>
+
+      <!-- ===== CAPABILITIES & STUDIO TOOLKIT ===== -->
+      <section id="capabilities" class="py-20 sm:py-28 border-b border-studio">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-16"
+          >
+            <div class="lg:col-span-7">
+              <p
+                class="font-mono-ed text-[11px] uppercase tracking-[0.16em] text-accent-ed mb-3"
+              >
+                02 / Agency &amp; Freelance Capabilities
+              </p>
+              <h2 class="section-title heading-balance">
+                Cinema-grade craft,
+                <span class="serif-italic">commercial rigor.</span>
+              </h2>
+            </div>
+            <p class="lg:col-span-5 text-muted-ed text-base leading-relaxed">
+              Every engagement pairs strong art direction with measurable
+              outcomes—whether directing a 9-camera festival unit, redesigning
+              an editorial brand system, or lifting storefront sales.
             </p>
-            
-            <a href="mailto:nadaffasakho@gmail.com" class="glass-panel inline-flex items-center gap-3 bg-white text-black hover:bg-gray-200 px-10 py-5 rounded-full text-xl font-bold transition transform hover:scale-105 shadow-[0_0_40px_rgba(255,255,255,0.3)]">
-                Start a Project <i class="fas fa-paper-plane"></i>
-            </a>
+          </div>
 
-            <div class="mt-24 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
-                <p>&copy; 2026 Nadaffa Sakho. All Rights Reserved.</p>
-                <div class="flex space-x-6 mt-4 md:mt-0">
-                    <a href="https://www.linkedin.com/in/nadaffa-amalillah-741773233/" class="hover:text-white transition">LinkedIn</a>
-                    <a href="https://github.com/masakoww" class="hover:text-white transition">GitHub</a>
-                    <a href="https://instagram.com/ndfskh" class="hover:text-white transition">Instagram</a>
-                </div>
+          <div
+            id="capabilities-grid"
+            class="grid grid-cols-1 md:grid-cols-3 gap-6"
+          ></div>
+
+          <!-- Accessible Pauseable Studio Toolkit Strip -->
+          <div class="mt-14 pt-10 border-t border-studio">
+            <div
+              class="flex flex-wrap items-center justify-between gap-4 mb-5"
+            >
+              <span
+                class="font-mono-ed text-[11px] uppercase tracking-[0.16em] text-muted-ed"
+              >
+                Production, Design &amp; Analytics Stack
+              </span>
+              <button
+                type="button"
+                id="marquee-toggle"
+                class="btn-secondary !min-h-[36px] !px-3.5 !text-[11px]"
+                aria-pressed="false"
+              >
+                Pause Motion
+              </button>
             </div>
+            <div class="toolkit-marquee" id="toolkit-marquee">
+              <div class="toolkit-track" id="toolkit-track"></div>
+            </div>
+          </div>
         </div>
-    </section>
+      </section>
 
+      <!-- ===== EXPERIENCE LEDGER, EDUCATION & HONORS ===== -->
+      <section id="experience" class="py-20 sm:py-28 border-b border-studio">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12"
+          >
+            <div>
+              <p
+                class="font-mono-ed text-[11px] uppercase tracking-[0.16em] text-accent-ed mb-3"
+              >
+                03 / Experience &amp; Leadership Ledger
+              </p>
+              <h2 class="section-title heading-balance">
+                Track record across
+                <span class="serif-italic">media &amp; commerce.</span>
+              </h2>
+            </div>
 
-    <script>
-        const spotlight = document.getElementById('spotlight');
-        document.addEventListener('mousemove', (e) => {
-            const x = e.clientX;
-            const y = e.clientY;
-            spotlight.style.setProperty('--x', x + 'px');
-            spotlight.style.setProperty('--y', y + 'px');
-        });
+            <div
+              class="flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filter experience by track"
+              id="exp-filters"
+            >
+              <button
+                type="button"
+                class="filter-chip"
+                data-exp-filter="all"
+                aria-pressed="true"
+              >
+                All Roles (9)
+              </button>
+              <button
+                type="button"
+                class="filter-chip"
+                data-exp-filter="media"
+                aria-pressed="false"
+              >
+                Design &amp; Media (5)
+              </button>
+              <button
+                type="button"
+                class="filter-chip"
+                data-exp-filter="commerce"
+                aria-pressed="false"
+              >
+                Commerce &amp; Product (4)
+              </button>
+            </div>
+          </div>
 
-        const revealElements = document.querySelectorAll('.reveal');
-        const revealOnScroll = () => {
-            const windowHeight = window.innerHeight;
-            const elementVisible = 100;
-            revealElements.forEach((reveal) => {
-                const elementTop = reveal.getBoundingClientRect().top;
-                if (elementTop < windowHeight - elementVisible) {
-                    reveal.classList.add('active');
-                }
-            });
-        };
-        window.addEventListener('scroll', revealOnScroll);
-        revealOnScroll();
+          <div id="experience-ledger"></div>
 
-        const arsenalSection = document.getElementById('arsenal');
-        const row1 = document.getElementById('tech-row-1');
-        const row2 = document.getElementById('tech-row-2');
-        window.addEventListener('scroll', () => {
-            if(!arsenalSection) return;
-            const sectionTop = arsenalSection.offsetTop;
-            const scrollY = window.scrollY;
-            const windowHeight = window.innerHeight;
-            if (scrollY + windowHeight > sectionTop && scrollY < sectionTop + arsenalSection.offsetHeight + windowHeight) {
-                const relativeScroll = scrollY - sectionTop;
-                row1.style.transform = `translateX(${relativeScroll * -0.15}px)`;
-                row2.style.transform = `translateX(${-500 + (relativeScroll * 0.15)}px)`; 
-            }
-        });
+          <!-- Education & Honors Grid -->
+          <div
+            class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-6 pt-10 border-t border-studio"
+          >
+            <div
+              class="lg:col-span-5 bg-surface border border-studio p-6 sm:p-8 flex flex-col justify-between gap-4"
+            >
+              <div>
+                <span
+                  class="font-mono-ed text-[11px] uppercase tracking-[0.14em] text-accent-ed"
+                >
+                  Education
+                </span>
+                <h3 class="text-xl sm:text-2xl font-bold text-studio mt-2">
+                  Universitas Gadjah Mada (UGM)
+                </h3>
+                <p class="font-serif-ed italic text-muted-ed text-base mt-1">
+                  Undergraduate Student in Economics, Faculty of Economics &amp;
+                  Business
+                </p>
+              </div>
+              <p
+                class="font-mono-ed text-xs uppercase tracking-[0.08em] text-muted-ed pt-4 border-t border-studio"
+              >
+                Aug 2025 – Present · Yogyakarta, Indonesia
+              </p>
+            </div>
 
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const portfolioItems = document.querySelectorAll('.portfolio-item');
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                filterBtns.forEach(b => {
-                    b.classList.remove('bg-brand-purple', 'text-white');
-                    b.classList.add('bg-white/5', 'text-gray-400');
-                });
-                btn.classList.remove('bg-white/5', 'text-gray-400');
-                btn.classList.add('bg-brand-purple', 'text-white');
-                
-                const filterValue = btn.getAttribute('data-filter');
-                portfolioItems.forEach(item => {
-                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
-                        item.classList.remove('hidden');
-                        setTimeout(() => item.style.opacity = '1', 50);
-                    } else {
-                        item.style.opacity = '0';
-                        setTimeout(() => item.classList.add('hidden'), 300);
-                    }
-                });
-            });
-        });
+            <div
+              class="lg:col-span-7 bg-surface border border-studio p-6 sm:p-8"
+            >
+              <span
+                class="font-mono-ed text-[11px] uppercase tracking-[0.14em] text-accent-ed"
+              >
+                Honors &amp; Competitions
+              </span>
+              <div id="honors-list" class="mt-4 divide-y border-studio"></div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        const videoContainers = document.querySelectorAll('.video-container, .portfolio-item[data-category="social"], .portfolio-item[data-category="video"]');
-        
-        videoContainers.forEach(container => {
-            const video = container.querySelector('video');
-            if(video) {
-                container.addEventListener('mouseenter', () => {
-                    video.play();
-                });
-                
-                container.addEventListener('mouseleave', () => {
-                    video.pause();
-                    video.currentTime = 0;
-                });
-            }
-        });
-    </script>
-</body>
+      <!-- ===== AGENCY CONVERSION CTA & FOOTER ===== -->
+      <section id="contact" class="py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            class="bg-surface border border-studio p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end"
+          >
+            <div class="lg:col-span-8 space-y-5">
+              <p
+                class="font-mono-ed text-[11px] uppercase tracking-[0.16em] text-accent-ed"
+              >
+                04 / Commission &amp; Agency Inquiries
+              </p>
+              <h2 class="section-title heading-balance">
+                Ready to direct your next
+                <span class="serif-italic">campaign or flagship?</span>
+              </h2>
+              <p class="text-muted-ed text-base sm:text-lg max-w-[54ch]">
+                Available for freelance creative direction, event videography,
+                brand visual systems, and high-converting digital storefronts.
+                Response within 24 hours.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button type="button" class="btn-primary js-open-brief">
+                  Start a Project Brief
+                </button>
+                <button
+                  type="button"
+                  id="copy-email-btn"
+                  class="btn-secondary"
+                >
+                  Copy nadaffasakho@gmail.com
+                </button>
+                <button type="button" class="btn-secondary js-open-cv">
+                  Preview &amp; Download CV
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="lg:col-span-4 space-y-4 lg:border-l lg:border-studio lg:pl-8 font-mono-ed text-xs"
+            >
+              <div>
+                <span class="text-muted-ed uppercase tracking-[0.1em] block"
+                  >Direct Channels</span
+                >
+                <a
+                  href="mailto:nadaffasakho@gmail.com"
+                  class="text-studio hover:text-accent-ed transition-colors block mt-1.5"
+                  >nadaffasakho@gmail.com</a
+                >
+                <a
+                  href="https://wa.me/6282225058290"
+                  target="_blank"
+                  rel="noopener"
+                  class="text-studio hover:text-accent-ed transition-colors block mt-1"
+                  >+62 822-2505-8290 (WhatsApp)</a
+                >
+              </div>
+              <div class="pt-3 border-t border-studio">
+                <span class="text-muted-ed uppercase tracking-[0.1em] block"
+                  >Social &amp; Code</span
+                >
+                <div class="flex flex-wrap gap-x-5 gap-y-2 mt-2">
+                  <a
+                    href="https://www.linkedin.com/in/nadaffa-sakho-741773233/"
+                    target="_blank"
+                    rel="noopener"
+                    class="text-studio hover:text-accent-ed transition-colors"
+                    >LinkedIn</a
+                  >
+                  <a
+                    href="https://instagram.com/ndfskh"
+                    target="_blank"
+                    rel="noopener"
+                    class="text-studio hover:text-accent-ed transition-colors"
+                    >Instagram</a
+                  >
+                  <a
+                    href="https://github.com/masakoww"
+                    target="_blank"
+                    rel="noopener"
+                    class="text-studio hover:text-accent-ed transition-colors"
+                    >GitHub</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer
+            class="mt-10 pt-6 border-t border-studio flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono-ed text-[11px] uppercase tracking-[0.08em] text-muted-ed"
+          >
+            <p>© 2026 Nadaffa Sakho Amalillah. Built for GitHub Pages.</p>
+            <p>Yogyakarta / Jakarta · www.nadaffasakho.page</p>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== OVERLAY 1: INTERACTIVE CASE STUDY DRAWER ==================== -->
+    <div
+      id="case-drawer"
+      class="overlay-root"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="case-drawer-title"
+      hidden
+    >
+      <div class="overlay-scrim js-close-overlay"></div>
+      <div class="drawer-panel">
+        <div
+          class="px-5 sm:px-7 py-4 border-b border-studio flex items-center justify-between gap-4 bg-studio shrink-0"
+        >
+          <div class="min-w-0">
+            <span
+              id="case-drawer-kicker"
+              class="font-mono-ed text-[11px] uppercase tracking-[0.14em] text-accent-ed block truncate"
+            ></span>
+          </div>
+          <button
+            type="button"
+            class="btn-icon js-close-overlay"
+            aria-label="Close case study drawer"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div
+          id="case-drawer-body"
+          class="flex-1 overflow-y-auto px-5 sm:px-7 py-6 space-y-7"
+        ></div>
+
+        <div
+          class="px-5 sm:px-7 py-4 border-t border-studio bg-surface flex items-center justify-between gap-3 shrink-0"
+        >
+          <button
+            type="button"
+            id="case-prev-btn"
+            class="btn-secondary !px-4"
+          >
+            ← Previous
+          </button>
+          <span
+            id="case-counter"
+            class="font-mono-ed text-xs text-muted-ed"
+          ></span>
+          <button
+            type="button"
+            id="case-next-btn"
+            class="btn-secondary !px-4"
+          >
+            Next →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== OVERLAY 2: UNIFIED CV PREVIEW MODAL ==================== -->
+    <div
+      id="cv-modal"
+      class="overlay-root"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cv-modal-title"
+      hidden
+    >
+      <div class="overlay-scrim js-close-overlay"></div>
+      <div class="modal-panel">
+        <div
+          class="px-5 sm:px-6 py-3.5 border-b border-studio bg-surface flex flex-wrap items-center justify-between gap-3 shrink-0"
+        >
+          <div>
+            <h2
+              id="cv-modal-title"
+              class="font-sans-ed font-bold text-sm sm:text-base text-studio"
+            >
+              Unified Creative &amp; Commerce CV
+            </h2>
+            <p class="font-mono-ed text-[11px] text-muted-ed">
+              Interactive Preview · Print-ready A4 PDF available
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a
+              href="assets/Nadaffa-Sakho-Creative-Commerce-CV.pdf"
+              download="Nadaffa-Sakho-Creative-Commerce-CV.pdf"
+              class="btn-primary !min-h-[40px] !px-4"
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download PDF</span>
+            </a>
+            <a
+              href="cv.html"
+              target="_blank"
+              rel="noopener"
+              class="btn-secondary !min-h-[40px] !px-3.5 hidden sm:inline-flex"
+            >
+              Full Page
+            </a>
+            <button
+              type="button"
+              class="btn-icon !min-w-[40px] !min-h-[40px] js-close-overlay"
+              aria-label="Close CV preview modal"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="flex-1 bg-white overflow-hidden">
+          <iframe
+            id="cv-preview-frame"
+            title="Unified Creative and Commerce CV Preview"
+            class="w-full h-full border-0"
+            src="about:blank"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== OVERLAY 3: PROJECT BRIEF DRAWER ==================== -->
+    <div
+      id="brief-drawer"
+      class="overlay-root"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="brief-drawer-title"
+      hidden
+    >
+      <div class="overlay-scrim js-close-overlay"></div>
+      <div class="drawer-panel drawer-panel--narrow">
+        <div
+          class="px-5 sm:px-7 py-4 border-b border-studio flex items-center justify-between gap-4 bg-studio shrink-0"
+        >
+          <div>
+            <span
+              class="font-mono-ed text-[11px] uppercase tracking-[0.14em] text-accent-ed block"
+              >Commission / Agency Inquiry</span
+            >
+            <h2
+              id="brief-drawer-title"
+              class="font-serif-ed italic text-2xl font-semibold text-studio"
+            >
+              Start a Project Brief
+            </h2>
+          </div>
+          <button
+            type="button"
+            class="btn-icon js-close-overlay"
+            aria-label="Close project brief drawer"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <form
+          id="brief-form"
+          class="flex-1 overflow-y-auto px-5 sm:px-7 py-6 space-y-5"
+          novalidate
+        >
+          <fieldset>
+            <legend
+              class="font-mono-ed text-xs uppercase tracking-[0.1em] text-studio mb-2.5"
+            >
+              What are we building? *
+            </legend>
+            <div class="flex flex-wrap gap-2" id="brief-scopes">
+              <button
+                type="button"
+                class="scope-chip"
+                data-scope="Videography & Event Film"
+                aria-pressed="true"
+              >
+                Videography &amp; Film
+              </button>
+              <button
+                type="button"
+                class="scope-chip"
+                data-scope="Brand & Social Design"
+                aria-pressed="false"
+              >
+                Brand &amp; Social Design
+              </button>
+              <button
+                type="button"
+                class="scope-chip"
+                data-scope="Web & Storefront UI/UX"
+                aria-pressed="false"
+              >
+                Web &amp; Storefront UI/UX
+              </button>
+              <button
+                type="button"
+                class="scope-chip"
+                data-scope="Full Creative + Commerce Growth"
+                aria-pressed="false"
+              >
+                Full Creative + Growth
+              </button>
+            </div>
+          </fieldset>
+
+          <div>
+            <label
+              for="brief-name"
+              class="block font-mono-ed text-xs uppercase tracking-[0.1em] text-studio mb-2"
+            >
+              Your Name / Agency *
+            </label>
+            <input
+              id="brief-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              class="studio-input"
+              placeholder="e.g., Raka Pratama — Studio Karsa"
+              aria-describedby="brief-name-error"
+            />
+            <p id="brief-name-error" class="field-error hidden" role="alert"></p>
+          </div>
+
+          <div>
+            <label
+              for="brief-email"
+              class="block font-mono-ed text-xs uppercase tracking-[0.1em] text-studio mb-2"
+            >
+              Work Email *
+            </label>
+            <input
+              id="brief-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              class="studio-input"
+              placeholder="name@company.com"
+              aria-describedby="brief-email-error"
+            />
+            <p
+              id="brief-email-error"
+              class="field-error hidden"
+              role="alert"
+            ></p>
+          </div>
+
+          <div>
+            <label
+              for="brief-timeline"
+              class="block font-mono-ed text-xs uppercase tracking-[0.1em] text-studio mb-2"
+            >
+              Target Timeline
+            </label>
+            <select id="brief-timeline" name="timeline" class="studio-input">
+              <option value="Immediate (1–2 weeks)">
+                Immediate (1–2 weeks)
+              </option>
+              <option value="This Month (3–4 weeks)">
+                This Month (3–4 weeks)
+              </option>
+              <option value="Next Quarter / Retainer">
+                Next Quarter / Ongoing Retainer
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              for="brief-goal"
+              class="block font-mono-ed text-xs uppercase tracking-[0.1em] text-studio mb-2"
+            >
+              Project Goals &amp; Deliverables *
+            </label>
+            <textarea
+              id="brief-goal"
+              name="goal"
+              rows="4"
+              required
+              class="studio-input !py-3"
+              placeholder="Share key deliverables, event dates, or commercial targets..."
+              aria-describedby="brief-goal-error"
+            ></textarea>
+            <p id="brief-goal-error" class="field-error hidden" role="alert"></p>
+          </div>
+
+          <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="submit" data-channel="email" class="btn-primary w-full">
+              Send via Email
+            </button>
+            <button
+              type="button"
+              id="brief-whatsapp-btn"
+              class="btn-secondary w-full"
+            >
+              Send via WhatsApp
+            </button>
+          </div>
+          <p class="font-mono-ed text-[11px] text-muted-ed">
+            Direct inbox: nadaffasakho@gmail.com · WhatsApp: +62 822-2505-8290
+          </p>
+        </form>
+      </div>
+    </div>
+  </body>
 </html>
